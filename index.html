@@ -106,10 +106,10 @@ button.ghost{background:transparent}
 .sort select{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:8px 12px;font-weight:800;font-size:15.5px;cursor:pointer}
 
 /* grid cards */
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px 20px;padding-top:14px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 20px;padding-top:14px}
 .gh{font:800 18px/1.3 var(--ui);margin:10px 0 -2px;color:var(--navy)}
 .gh .gc{font-weight:700;font-size:14px;color:var(--muted)}
-.tcard{height:100%;align-self:stretch;position:relative;text-align:left;display:block;width:100%;background:var(--cream);border:2px solid var(--navy);border-radius:20px;padding:20px 18px 14px;box-shadow:4px 4px 0 var(--navy);cursor:pointer;
+.tcard{min-width:0;height:100%;align-self:stretch;position:relative;text-align:left;display:block;width:100%;background:var(--cream);border:2px solid var(--navy);border-radius:20px;padding:20px 18px 14px;box-shadow:4px 4px 0 var(--navy);cursor:pointer;
   transition:transform .12s,box-shadow .12s;font-family:var(--disp);color:var(--navy);min-height:0;line-height:1.2}
 .tcard:hover:not(:disabled){transform:translate(-1px,-2px);box-shadow:6px 6px 0 var(--navy);border-color:var(--navy)}
 .tcard:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--navy)}
@@ -175,14 +175,14 @@ textarea{width:100%;min-height:112px;resize:vertical;font:400 18px/1.6 var(--rea
 .sum b{display:block;font:800 28px/1.1 var(--ui);font-variant-numeric:tabular-nums}
 .sum span{font-size:13px;color:var(--muted);font-weight:600}
 
-@media (max-width:1020px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:1020px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:780px){
-  .grid{grid-template-columns:repeat(2,1fr);gap:20px 14px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}
   .head.big{gap:14px}.logo{width:88px;height:88px}.logo svg{width:70px}
   .head h1{font-size:26px}.head p{font-size:15px}
   .banner{flex-wrap:wrap}.banner button{width:100%}
 }
-@media (max-width:520px){.grid{grid-template-columns:1fr}.card{padding:16px}.essay p{font-size:17px}.vi{font-size:19px}.sort{width:100%}}
+@media (max-width:520px){.grid{grid-template-columns:minmax(0,1fr)}.card{padding:16px}.essay p{font-size:17px}.vi{font-size:19px}.sort{width:100%}}
 
 .ticker{display:flex;align-items:center;gap:12px;background:#FFF3D6;border:1px solid #E8CF94;border-radius:12px;padding:8px 14px;margin-bottom:14px;overflow:hidden}
 .ticker .tl{flex:none;font-weight:800;font-size:14px;color:#8A5A00;white-space:nowrap}
