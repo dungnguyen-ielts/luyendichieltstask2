@@ -266,6 +266,20 @@ button:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px sol
 .essay p{color:var(--ink);line-height:1.8}
 .prompt{border-bottom:1.5px dashed var(--line)}
 /* the memorable part: answer area as ruled notebook paper */
+/*FX*/
+/* Hiệu ứng 1: bút dạ quang quét qua từ trùng/chưa dùng */
+.result .cmp:not(.alts) span.ok,.result .cmp:not(.alts) span.miss{background-repeat:no-repeat;background-position:0 100%;animation:vo-hl .45s ease-out both;animation-delay:var(--d,0s)}
+.result .cmp:not(.alts) span.ok{background-image:linear-gradient(var(--ok-bg),var(--ok-bg));background-color:transparent}
+.result .cmp:not(.alts) span.miss{background-image:linear-gradient(var(--ochre-soft),var(--ochre-soft));background-color:transparent}
+@keyframes vo-hl{from{background-size:0 100%}to{background-size:100% 100%}}
+/* Hiệu ứng 2: lật trang khi sang câu mới, đóng dấu khi có điểm */
+.progress+.card{transform-origin:left center;animation:vo-flip .34s cubic-bezier(.2,.7,.2,1) both}
+@keyframes vo-flip{from{opacity:0;transform:perspective(900px) rotateY(-14deg) translateX(18px)}to{opacity:1;transform:none}}
+.score strong,.sum b{display:inline-block;animation:vo-stamp .42s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes vo-stamp{from{opacity:0;transform:scale(1.8) rotate(-6deg)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+ .result .cmp span.ok,.result .cmp span.miss,.progress+.card,.score strong,.sum b{animation:none!important}}
+
 textarea{font:400 19px/32px var(--read);color:var(--ink);min-height:160px;
   padding:6px 16px 10px 62px;border:2px solid var(--ink);border-radius:10px;
   background-color:#FFFEF8;
@@ -774,6 +788,13 @@ function renderDone() {
 }
 renderHome();
 showWelcome();
+</script>
+
+<script>
+(function(){var r=document.getElementById('view');if(!r)return;
+function stagger(){var res=document.getElementById('res');if(!res||res.hidden)return;
+res.querySelectorAll('.cmp:not(.alts)').forEach(function(p){p.querySelectorAll('span.ok,span.miss').forEach(function(s,i){s.style.setProperty('--d',(0.08*i)+'s');});});}
+new MutationObserver(stagger).observe(r,{childList:true,subtree:true});})();
 </script>
 
 </body></html>
